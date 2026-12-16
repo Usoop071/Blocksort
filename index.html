@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BLOCKSORT is a simple, blocky sorting visualizer. Shuffle an array and watch Bubble, Selection, Insertion, Merge, Quick, Heap and more sorting algorithms step by step.">
+  <meta name="theme-color" content="#f5efe0">
+  <title>BLOCKSORT — Sorting, block by block</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1a1a'/%3E%3Crect x='5' y='17' width='5' height='10' fill='%233b6ef5'/%3E%3Crect x='13' y='11' width='5' height='16' fill='%23ffd23f'/%3E%3Crect x='21' y='5' width='5' height='22' fill='%234cc26a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="BLOCKSORT home">
+        <span class="brand-logo" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span>BLOCKSORT</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#visualizer">Visualizer</a>
+        <a href="#converter">Base converter</a>
+        <a href="#learn">Algorithm notes</a>
+        <a href="#how">How to use</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Interactive sorting playground</p>
+        <h1 id="hero-title">Sorting,<br><span class="hl">block by block.</span></h1>
+        <p class="hero-text">
+          BLOCKSORT turns sorting algorithms into something you can watch, pause and poke at.
+          Shuffle the bars, pick a method and see every comparison and swap explained in plain English.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#visualizer">
+            <svg class="btn-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l8 5-8 5z" fill="currentColor"/></svg>
+            Start sorting
+          </a>
+          <a class="btn" href="#algorithms">See all 13 algorithms</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-window">
+          <div class="art-top">
+            <span class="art-dots"><i></i><i></i><i></i></span>
+            <span class="art-file">sort_demo.bars</span>
+          </div>
+          <div class="art-stage">
+            <div class="art-col">
+              <div class="mini-bars mini-bars--before">
+                <i style="--h:62%;--c:var(--blue)"></i>
+                <i style="--h:95%;--c:var(--coral)"></i>
+                <i style="--h:28%;--c:var(--blue)"></i>
+                <i style="--h:78%;--c:var(--yellow)"></i>
+                <i style="--h:44%;--c:var(--purple)"></i>
+                <i style="--h:100%;--c:var(--blue)"></i>
+              </div>
+              <span class="art-label">before</span>
+            </div>
+            <span class="art-arrow">→</span>
+            <div class="art-col">
+              <div class="mini-bars mini-bars--after">
+                <i style="--h:28%"></i>
+                <i style="--h:44%"></i>
+                <i style="--h:62%"></i>
+                <i style="--h:78%"></i>
+                <i style="--h:95%"></i>
+                <i style="--h:100%"></i>
+              </div>
+              <span class="art-label">after</span>
+            </div>
+          </div>
+          <div class="art-foot">
+            <span>same 6 blocks</span>
+            <span>new order</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visualizer -->
+    <section class="workspace" id="visualizer" aria-label="Sorting visualizer">
+
+      <div class="panel stage-panel">
+        <div class="stage-head">
+          <div class="stage-heading">
+            <div class="stage-kicker">
+              <span class="status-chip" id="statusChip" data-state="ready">READY</span>
+              <span class="stage-family" id="stageFamily">Exchange · Comparison sort</span>
+            </div>
+            <h2 id="stageAlgoName">Bubble Sort</h2>
+          </div>
+
+          <div class="metrics" aria-label="Live statistics">
+            <div class="metric">
+              <span class="metric-label">Comparisons</span>
+              <strong id="comparisonsOut">0</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Moves</span>
+              <strong id="movesOut">0</strong>
+            </div>
+            <div class="metric metric--step">
+              <span class="metric-label">Step</span>
+              <strong id="stepOut">0 / 0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="legend" aria-label="Bar color legend">
+          <span><i class="swatch swatch--default"></i>Unsorted</span>
+          <span><i class="swatch swatch--comparing"></i>Comparing</span>
+          <span><i class="swatch swatch--swapping"></i>Swap</span>
+          <span><i class="swatch swatch--writing"></i>Write</span>
+          <span><i class="swatch swatch--pivot"></i>Pivot / key</span>
+          <span><i class="swatch swatch--sorted"></i>Sorted</span>
+        </div>
+
+        <div class="chart-wrap">
+          <div class="chart" id="chart" role="img" aria-label="Bar chart of the array to sort"></div>
+        </div>
+
+        <div class="aux" id="aux" aria-label="Scratchpad for helper arrays">
+          <span class="aux-tag">SCRATCHPAD</span>
+          <span class="aux-hint">Held keys and helper arrays for Merge, Counting and Radix sort appear here.</span>
+        </div>
+
+        <div class="narration">
+          <span class="prompt" aria-hidden="true">&gt;</span>
+          <span id="narration">Shuffle the blocks or keep this array, then press Play — or use Step to walk through one move at a time.</span>
+        </div>
+
+        <div class="progress" role="progressbar" aria-label="Playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="transport">
+          <button type="button" class="btn btn-primary" id="playBtn" title="Play (Space)">
+            <svg class="btn-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l8 5-8 5z" fill="currentColor"/></svg>
+            <span id="playLabel">Play</span>
+          </button>
+          <button type="button" class="btn" id="stepBtn" title="Advance one step (Right arrow)">
+            <svg class="btn-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l6 5-6 5zM8 1h3v10H8z" fill="currentColor"/></svg>
+            Step
+          </button>
+          <button type="button" class="btn" id="resetBtn" title="Return to the starting array">
+            <svg class="btn-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M5 1h2v3H5zM2 4h3v2H2zM1 6h2v3H1zM3 9h2v2H3zM5 10h3v2H5zM8 9h2v2H8zM10 6h1v3h-1zM7 4h4v2H7z" fill="currentColor"/></svg>
+            Reset
+          </button>
+          <span class="transport-spacer"></span>
+          <button type="button" class="btn btn-accent" id="randomBtn" title="Generate a new array (R)">
+            <svg class="btn-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1h2v2H1zM3 3h2v2H3zM1 5h2v2H1zM5 5h2v2H5zM7 7h2v2H7zM9 9h2v2H9zM9 3h2v2H9zM7 1h2v2H7zM5 9h2v2H5z" fill="currentColor"/></svg>
+            Randomize
+          </button>
+        </div>
+      </div>
+
+      <aside class="panel algo-panel" id="algorithms" aria-label="Choose a sorting algorithm">
+        <div class="panel-title">
+          <h2>Algorithms</h2>
+          <span class="count-badge" id="algoCount">13</span>
+        </div>
+
+        <div class="algo-group">
+          <p class="group-label">Comparison sorts</p>
+          <div class="algo-grid" id="comparisonGrid"></div>
+        </div>
+
+        <div class="algo-group">
+          <p class="group-label">Non-comparison sorts</p>
+          <div class="algo-grid algo-grid--single" id="nonComparisonGrid"></div>
+        </div>
+
+        <p class="algo-note">
+          Comparison sorts order values by comparing pairs. Counting and Radix sort skip comparisons and place values by value or digit instead.
+        </p>
+      </aside>
+    </section>
+
+    <!-- Array controls -->
+    <section class="panel controls" aria-label="Array settings">
+      <div class="control">
+        <div class="control-head">
+          <label class="control-label" for="sizeInput">Array size</label>
+          <output class="control-value" id="sizeOut" for="sizeInput">16</output>
+        </div>
+        <input type="range" id="sizeInput" min="5" max="30" step="1" value="16">
+        <div class="range-ends"><span>5</span><span>30</span></div>
+      </div>
+
+      <div class="control">
+        <div class="control-head">
+          <label class="control-label" for="speedInput">Speed</label>
+          <output class="control-value" id="speedOut" for="speedInput">Level 6</output>
+        </div>
+        <input type="range" id="speedInput" min="1" max="10" step="1" value="6">
+        <div class="range-ends"><span>Slow</span><span>Fast</span></div>
+      </div>
+
+      <div class="control control--wide">
+        <span class="control-label" id="patternLabel">Starting order</span>
+        <div class="segmented" role="group" aria-labelledby="patternLabel">
+          <button type="button" class="seg-btn is-active" data-pattern="random" aria-pressed="true">Random</button>
+          <button type="button" class="seg-btn" data-pattern="nearly" aria-pressed="false">Nearly sorted</button>
+          <button type="button" class="seg-btn" data-pattern="reversed" aria-pressed="false">Reversed</button>
+          <button type="button" class="seg-btn" data-pattern="few" aria-pressed="false">Few unique</button>
+        </div>
+      </div>
+
+      <div class="control control--wide">
+        <label class="control-label" for="customInput">Custom array</label>
+        <form class="custom-form" id="customForm" novalidate>
+          <input type="text" id="customInput" name="custom" placeholder="e.g. 42, 7, 19, 88, 3" autocomplete="off" spellcheck="false" aria-describedby="customError customHint">
+          <button type="submit" class="mini-btn">Load</button>
+        </form>
+        <p class="custom-hint" id="customHint">Separate 5–30 whole numbers (0–99) with commas or spaces.</p>
+        <p class="custom-error" id="customError" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- Base converter -->
+    <section class="converter" id="converter" aria-labelledby="converter-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Base converter</p>
+          <h2 id="converter-title">One number, four bases.</h2>
+        </div>
+        <p class="section-note">Type a number, pick its base, and see binary, decimal, hexadecimal and octal side by side.</p>
+      </div>
+
+      <div class="panel converter-panel">
+        <div class="converter-input">
+          <div class="control-head">
+            <label class="control-label" for="baseInput">Number to convert</label>
+            <span class="base-prefix-badge" id="basePrefix">base 10</span>
+          </div>
+          <form class="custom-form converter-form" id="converterForm" novalidate>
+            <input type="text" id="baseInput" name="baseInput" value="42" placeholder="e.g. 42" autocomplete="off" spellcheck="false" maxlength="64" aria-describedby="baseError baseHint">
+            <button type="button" class="mini-btn" id="baseRandomBtn" title="Pick a random decimal number">Random</button>
+          </form>
+          <p class="base-hint" id="baseHint">Decimal uses digits 0–9.</p>
+          <p class="custom-error" id="baseError" role="alert"></p>
+
+          <span class="control-label converter-base-label" id="basePickLabel">Input base</span>
+          <div class="segmented base-segmented" role="group" aria-labelledby="basePickLabel">
+            <button type="button" class="seg-btn base-btn" data-base="2" aria-pressed="false">Binary <span>2</span></button>
+            <button type="button" class="seg-btn base-btn is-active" data-base="10" aria-pressed="true">Decimal <span>10</span></button>
+            <button type="button" class="seg-btn base-btn" data-base="16" aria-pressed="false">Hex <span>16</span></button>
+            <button type="button" class="seg-btn base-btn" data-base="8" aria-pressed="false">Octal <span>8</span></button>
+          </div>
+        </div>
+
+        <div class="base-results" aria-live="polite" aria-label="Conversion results">
+          <div class="base-card base-card--binary">
+            <div class="base-card-head">
+              <span class="base-card-name">Binary</span>
+              <span class="base-card-meta">base 2</span>
+            </div>
+            <output class="base-value" id="binOut" for="baseInput">101010</output>
+            <button type="button" class="copy-btn" data-copy="binOut" aria-label="Copy binary value">Copy</button>
+          </div>
+          <div class="base-card base-card--decimal">
+            <div class="base-card-head">
+              <span class="base-card-name">Decimal</span>
+              <span class="base-card-meta">base 10</span>
+            </div>
+            <output class="base-value" id="decOut" for="baseInput">42</output>
+            <button type="button" class="copy-btn" data-copy="decOut" aria-label="Copy decimal value">Copy</button>
+          </div>
+          <div class="base-card base-card--hex">
+            <div class="base-card-head">
+              <span class="base-card-name">Hexadecimal</span>
+              <span class="base-card-meta">base 16</span>
+            </div>
+            <output class="base-value" id="hexOut" for="baseInput">2A</output>
+            <button type="button" class="copy-btn" data-copy="hexOut" aria-label="Copy hexadecimal value">Copy</button>
+          </div>
+          <div class="base-card base-card--octal">
+            <div class="base-card-head">
+              <span class="base-card-name">Octal</span>
+              <span class="base-card-meta">base 8</span>
+            </div>
+            <output class="base-value" id="octOut" for="baseInput">52</output>
+            <button type="button" class="copy-btn" data-copy="octOut" aria-label="Copy octal value">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learn -->
+    <section class="learn" id="learn" aria-labelledby="learn-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Algorithm notes</p>
+          <h2 id="learn-title">What's happening under the hood?</h2>
+        </div>
+        <p class="section-note">These notes update with the algorithm you pick above.</p>
+      </div>
+
+      <div class="details-grid">
+        <article class="panel info-panel" aria-live="off">
+          <div class="info-badges">
+            <span class="family-badge" id="algoCategory">Exchange</span>
+            <span class="family-badge family-badge--plain" id="algoGroup">Comparison sort</span>
+          </div>
+          <h3 id="algoName">Bubble Sort</h3>
+          <p class="algo-desc" id="algoDesc"></p>
+
+          <div class="complexity" aria-label="Time and space complexity">
+            <div class="complexity-cell">
+              <span>Best</span>
+              <strong id="bestOut">O(n)</strong>
+            </div>
+            <div class="complexity-cell">
+              <span>Average</span>
+              <strong id="avgOut">O(n²)</strong>
+            </div>
+            <div class="complexity-cell">
+              <span>Worst</span>
+              <strong id="worstOut">O(n²)</strong>
+            </div>
+            <div class="complexity-cell">
+              <span>Space</span>
+              <strong id="spaceOut">O(1)</strong>
+            </div>
+          </div>
+
+          <div class="info-pills">
+            <span class="pill" id="stablePill">Stable</span>
+            <span class="pill" id="inPlacePill">In-place</span>
+          </div>
+
+          <div class="tip">
+            <span class="tip-tag">Good to know</span>
+            <p id="algoTip"></p>
+          </div>
+        </article>
+
+        <article class="panel code-panel">
+          <div class="panel-title">
+            <h2>Pseudocode</h2>
+            <span class="line-badge" id="lineBadge">idle</span>
+          </div>
+          <div class="code-wrap">
+            <ol class="code-list" id="codeList" aria-label="Pseudocode for the selected algorithm"></ol>
+          </div>
+          <p class="code-note">The highlighted line follows along as the sort runs.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How to use -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="panel how-panel">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">How to use it</p>
+            <h2 id="how-title">Three steps to sort nirvana.</h2>
+          </div>
+          <p class="section-note">Everything runs right here in your browser. No accounts, no libraries, no funny business.</p>
+        </div>
+
+        <div class="how-grid">
+          <div class="how-card">
+            <span class="how-num">01</span>
+            <h3>Pick a sort</h3>
+            <p>Start with Bubble Sort, try a faster divide-and-conquer method like Merge or Quick, or see how Counting Sort avoids comparisons altogether.</p>
+          </div>
+          <div class="how-card">
+            <span class="how-num">02</span>
+            <h3>Shuffle the blocks</h3>
+            <p>Hit Randomize, choose a starting order, drag the size slider, or type your own list of numbers between 0 and 99.</p>
+          </div>
+          <div class="how-card">
+            <span class="how-num">03</span>
+            <h3>Play or step through</h3>
+            <p>Press Play to watch the whole sort, or use Step to examine one comparison or swap at a time. The narration and pseudocode keep you posted.</p>
+          </div>
+        </div>
+
+        <div class="shortcut-strip" aria-label="Keyboard shortcuts">
+          <span class="shortcut-title">Keyboard shortcuts</span>
+          <span class="shortcut"><kbd>Space</kbd> Play / pause</span>
+          <span class="shortcut"><kbd>→</kbd> Step forward</span>
+          <span class="shortcut"><kbd>R</kbd> Randomize</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">BLOCKSORT</span>
+      <span class="footer-note">Sorting, made visible. Built with plain HTML, CSS and JavaScript.</span>
+      <a class="footer-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/algorithms.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/converter.js"></script>
+</body>
+</html>
